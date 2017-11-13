@@ -1,54 +1,72 @@
+## Import the namespaces for this example
 ```
-//Initialize variables
+using SiaNet;
+using SiaNet.Common;
+using SiaNet.Model;
+using SiaNet.Model.Layers;
+using SiaNet.Model.Optimizers;
+```
+
+## Initialize variables
+```
 int[] imageDim = new int[] { 28, 28, 1 };
 int numClasses = 10;
 ```
+
+## Select the device CPU or GPU
 ```
-//Select the device CPU or GPU
 GlobalParameters.Device = CNTK.DeviceDescriptor.CPUDevice;
 ```
+
+## Configure logging (Optional step)
 ```
-//Configure logging (Optional step)
 Logging.OnWriteLog += Logging_OnWriteLog;
 ```
+
+## Download the sample MNIST dataset (Optional step if already downloaded. It will check and download anyway)
 ```
-//Download the MNIST data (Optional step)
 Downloader.DownloadSample(SampleDataset.MNIST);
 ```
 
+## Get the downloaded sample path
 ```            
-//Get the downloaded sample path
 var samplePath = Downloader.GetSamplePath(SampleDataset.MNIST);
 ```
+
+## Load the train and validation dataset
 ```            
-//Load the train and validation dataset
 var train = ImageDataGenerator.FlowFromText(samplePath.Train);
 var validation = ImageDataGenerator.FlowFromText(samplePath.Test);
 ```
+
+## Create new instance of the sequential model
 ```
-//Create new instance of the sequential model
 Sequential model = new Sequential();
 ```
+
+## Configure the training callbacks
 ```
-//Configure the training callbacks
 model.OnEpochEnd += Model_OnEpochEnd;
 model.OnTrainingEnd += Model_OnTrainingEnd;
 model.OnBatchEnd += Model_OnBatchEnd;
 ```
+
+## Build the model by stacking various neural network layers
 ```
-//Build a deep learning model by stacking various layers
 model.Add(new Conv2D(Tuple.Create(imageDim[0], imageDim[1], imageDim[2]), 4, Tuple.Create(3, 3), Tuple.Create(2, 2), activation: OptActivations.None, weightInitializer: OptInitializers.Xavier, useBias: true, biasInitializer: OptInitializers.Ones));
 model.Add(new MaxPool2D(Tuple.Create(3, 3)));
 model.Add(new Conv2D(8, Tuple.Create(3, 3), Tuple.Create(2, 2), activation: OptActivations.None, weightInitializer: OptInitializers.Xavier));
 model.Add(new MaxPool2D(Tuple.Create(3, 3)));
 model.Add(new Dense(numClasses));
 ```
+
+## Compile the model and train
 ```
-//Compile the model and train
 model.Compile(new SGD(0.003125), OptLosses.CrossEntropy, OptMetrics.Accuracy);
 model.Train(train, 10, 64, null);
 ```
 
+## Event functions
 ```
 private static void Model_OnTrainingEnd(Dictionary<string, List<double>> trainingResult)
 {
