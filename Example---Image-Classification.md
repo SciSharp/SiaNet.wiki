@@ -2,8 +2,19 @@
 
 ## Import namespace
 ```csharp
+using SiaNet;
 using SiaNet.Application;
 using SiaNet.Common;
+```
+
+## Select the device CPU or GPU
+```csharp
+GlobalParameters.Device = CNTK.DeviceDescriptor.CPUDevice;
+```
+
+## Configure logging (Optional step)
+```csharp
+Logging.OnWriteLog += Logging_OnWriteLog;
 ```
 
 ## Declare and load models
@@ -42,5 +53,13 @@ var predictions = app.Predict(imagePath);
 foreach (var item in predictions)
 {
    Console.WriteLine("Category: {0}, Score: {1}", item.Name, item.Score);
+}
+```
+
+## Event Functions
+```csharp
+private static void Logging_OnWriteLog(string message)
+{
+    Console.WriteLine("Log: " + message); ;
 }
 ```
