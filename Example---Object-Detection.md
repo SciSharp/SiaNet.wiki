@@ -2,9 +2,19 @@
 
 ## Import namespaces
 ```csharp
+using SiaNet;
 using SiaNet.Application;
 using SiaNet.Common;
-using SiaNet.Model;
+```
+
+## Select the device CPU or GPU
+```csharp
+GlobalParameters.Device = CNTK.DeviceDescriptor.CPUDevice;
+```
+
+## Configure logging (Optional step)
+```csharp
+Logging.OnWriteLog += Logging_OnWriteLog;
 ```
 
 ## Declare and load models
@@ -26,4 +36,12 @@ foreach (var item in predictions)
 For grocery detection, just change the code:
 ```csharp
 FastRCNN app = new FastRCNN(FastRCNNModel.Grocery100);
+```
+
+## Event Functions
+```csharp
+private static void Logging_OnWriteLog(string message)
+{
+    Console.WriteLine("Log: " + message); ;
+}
 ```
