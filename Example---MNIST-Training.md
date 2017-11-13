@@ -7,7 +7,10 @@ int numClasses = 10;
 //Select the device CPU or GPU
 GlobalParameters.Device = CNTK.DeviceDescriptor.CPUDevice;
 ```
-
+```
+//Configure logging (Optional step)
+Logging.OnWriteLog += Logging_OnWriteLog;
+```
 ```
 //Download the MNIST data (Optional step)
 Downloader.DownloadSample(SampleDataset.MNIST);
@@ -63,5 +66,11 @@ private static void Model_OnBatchEnd(int epoch, int batchNumber, uint samplesSee
 {
    if (batchNumber % 20 == 0)
    Console.WriteLine(string.Format("Epoch: {0}, Batch: {1}, Loss: {2}, Accuracy: {3}", epoch, batchNumber, loss, metrics.First().Value));
+}
+```
+```
+private static void Logging_OnWriteLog(string message)
+{
+    Console.WriteLine("Log: " + message); ;
 }
 ```
